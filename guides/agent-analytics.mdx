@@ -78,6 +78,13 @@ Click **Configuration** on the Agent Analytics page, or **Configure the connecti
       Save the drain and come back to the integration. The site switches to **Connected** as soon as Vercel sends its first logs, usually a few seconds after someone visits the site.
     </Steps>
   </Tab>
+  <Tab title="Sites hosted on Webflow">
+    Webflow does not share its request logs, so Hikoo reads the AI bot traffic Webflow counts on your site through its AEO analytics report. No key or drain is needed. The site's Webflow connection, the one Hikoo uses to publish your content, is enough.
+
+    Hikoo reads the last 30 days when you connect the site, then the previous day every night. Webflow gives a number of requests per provider and intent, not the pages the bots read, so the **Pages crawled by AI agents** table stays empty for these visits, and today's visits show up the next day.
+
+    The report requires Webflow's AEO analytics on your site. If Webflow refuses it, Hikoo tries again a week later.
+  </Tab>
   <Tab title="Other hosts">
     Hikoo also accepts AI agent visits from a proxy or middleware running in front of your site, on any host. For each request, your proxy sends the visited URL and the user agent to Hikoo, along with your site's key in the `X-Agent-Token` header. Hikoo classifies the visitor and stores only AI agents.
 
