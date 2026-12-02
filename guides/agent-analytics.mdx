@@ -81,9 +81,11 @@ Click **Configuration** on the Agent Analytics page, or **Configure the connecti
   <Tab title="Sites hosted on Webflow">
     Webflow does not share its request logs, so Hikoo reads the AI bot traffic Webflow counts on your site through its AEO analytics report. No key or drain is needed. The site's Webflow connection, the one Hikoo uses to publish your content, is enough.
 
-    Hikoo reads the last 30 days when you connect the site, then the previous day every night. Webflow gives a number of requests per provider and intent, not the pages the bots read, so the **Pages crawled by AI agents** table stays empty for these visits, and today's visits show up the next day.
+    Hikoo reads the last 30 days when you connect the site, then the previous day every night. Today's visits show up the next day.
 
-    The report requires Webflow's AEO analytics on your site. If Webflow refuses it, Hikoo tries again a week later.
+    Webflow gives a number of requests per provider and intent, and names the 100 pages each one read most. Those pages fill the **Pages crawled by AI agents** table. Requests Webflow does not place on a page still count in the totals and the chart.
+
+    The report requires Webflow's AEO analytics, which comes with the Analyze add-on on a Team or Enterprise plan. Without it, the dashboard says so, and Hikoo checks again every week, so turning the add-on on is enough.
   </Tab>
   <Tab title="Other hosts">
     Hikoo also accepts AI agent visits from a proxy or middleware running in front of your site, on any host. For each request, your proxy sends the visited URL and the user agent to Hikoo, along with your site's key in the `X-Agent-Token` header. Hikoo classifies the visitor and stores only AI agents.
